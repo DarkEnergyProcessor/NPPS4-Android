@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name" translatable="false">NPPS4</string>
+    <string name="server_data_open_description">Open server_data_override.yml in a text editor. A new file starts with an empty override.</string>
+    <string name="server_data_save_description">Export server_data_override.yml. If no override exists, the exported file will contain an empty override.</string>
+    <string name="server_data_load_description">Choose a YAML file to replace the current server data override.</string>
+    <string name="server_data_reset_description">Remove the override to restore NPPS4’s built-in server data.</string>
+    <string name="server_data_reset">Reset Server Data</string>
+    <string name="server_data_reset_confirm">Delete the current override and restore NPPS4’s built-in server data?</string>
+    <string name="server_data_open_error">Could not open the server data override.</string>
+    <string name="server_data_no_editor">No installed text editor can open the override.</string>
+    <string name="server_data_save_error">Could not save the server data override.</string>
+    <string name="server_data_load_error">Could not load the file. Choose a valid NPPS4 YAML override.</string>
+    <string name="server_data_reset_error">Could not remove the server data override.</string>
+    <string name="server_data_saved">Server data override saved.</string>
+    <string name="server_data_loaded">Server data override loaded.</string>
+    <string name="server_data_reset_done">Built-in server data restored.</string>
 </resources>

@@ -90,7 +90,7 @@
             android:id="@+id/textView10"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Use this button below to open the NPPS4 server_data.json with your default JSON text editor, if available.\n\nNote: If this does nothing, then you don't have JSON text editor."
+            android:text="@string/server_data_open_description"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/textView9" />
@@ -108,7 +108,7 @@
             android:id="@+id/textView11"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Use this button below to save the current NPPS4 server_data.json. A dialog will be shown as to where the file should be saved."
+            android:text="@string/server_data_save_description"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/button5" />
@@ -126,7 +126,7 @@
             android:id="@+id/textView12"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Use this button below to load another NPPS4 server_data.json. A dialog will be shown as to where the file is located."
+            android:text="@string/server_data_load_description"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/button6" />
@@ -144,7 +144,7 @@
             android:id="@+id/textView13"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="If there's issue with your server_data.json, use the button below to restore NPPS4 server_data.json to its original state."
+            android:text="@string/server_data_reset_description"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/button7" />
@@ -153,7 +153,7 @@
             android:id="@+id/button8"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Reset Server Data"
+            android:text="@string/server_data_reset"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/textView13" />

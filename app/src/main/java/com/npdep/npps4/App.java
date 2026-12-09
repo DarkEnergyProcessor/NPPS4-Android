@@ -7,19 +7,22 @@ import android.system.ErrnoException;
 import android.system.Os;
 import android.util.Log;
 
-import com.chaquo.python.PyObject;
 import com.chaquo.python.Python;
 import com.chaquo.python.android.AndroidPlatform;
 import com.chaquo.python.android.PyApplication;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.io.File;
 import java.util.Objects;
 
 public class App extends PyApplication {
+    static final String SERVER_DATA_OVERRIDE_NAME = "server_data_override.yml";
+    static final String DATA_DIRECTORY_NAME = "NPPS4";
+
+    File serverDataOverride() {
+        return new File(Objects.requireNonNull(getExternalFilesDir(DATA_DIRECTORY_NAME)),
+                SERVER_DATA_OVERRIDE_NAME);
+    }
+
     @Override
     public void onCreate() {
         String datadir = Objects.requireNonNull(getExternalFilesDir("NPPS4")).toString();
@@ -28,25 +31,11 @@ public class App extends PyApplication {
             Os.setenv("PYTHONDONTWRITEBYTECODE", "1", true);
             Os.setenv("NPPS4_CONFIG_MAIN_DATADIR", datadir, false);
             Os.setenv("NPPS4_CONFIG_DATABASE_URL", "sqlite+aiosqlite:///" + datadir + "/main.sqlite3", false);
-            Os.setenv("NPPS4_CONFIG_MAIN_SERVERDATA", datadir + "/server_data.json", false);
         } catch (ErrnoException ignored) {}
         loadManifestEnvVars();
 
         super.onCreate();
         ((AndroidPlatform) Python.getPlatform()).redirectStdioToLogcat();
-
-        // Copy server_data.json to the data directory
-        Path targetFile = Paths.get(datadir + "/server_data.json");
-        if (!Files.exists(targetFile)) {
-            Python py = Python.getInstance();
-            PyObject npps4 = py.getModule("npps4");
-            Path npps4file = Paths.get(Objects.requireNonNull(npps4.get("__file__")).toString());
-            Path sourceFile = npps4file.getParent().resolve("server_data.json");
-
-            try {
-                Files.copy(sourceFile, targetFile);
-            } catch (IOException ignored) {}
-        }
     }
 
     private void loadManifestEnvVars() {
@@ -55,12 +44,6 @@ public class App extends PyApplication {
                     getPackageName(),
                     PackageManager.GET_META_DATA
             );
-
-            try {
-                Os.setenv("NPPS4_CONFIG_MAIN_DATADIR", Objects.requireNonNull(getExternalFilesDir("NPPS4")).toString(), false);
-            } catch (ErrnoException e) {
-                Log.e("App", "Unable to set NPPS4_CONFIG_MAIN_DATADIR");
-            }
 
             Bundle bundle = ai.metaData;
             if (bundle != null) {
