@@ -46,7 +46,7 @@ android {
         applicationId "com.npdep.npps4"
         minSdk 24
         targetSdk 36
-        versionCode 20260222
+        versionCode 20261209
         versionName "0.0.20261209"
 
         ndk {
