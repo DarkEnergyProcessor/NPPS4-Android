@@ -115,7 +115,9 @@ public class NPPS4Service extends Service {
                 Python py = Python.getInstance();
                 PyObject androidMain = py.getModule("android_main");
 
-                androidMain.callAttr("setup_server");
+                synchronized (DatabaseFiles.class) {
+                    androidMain.callAttr("setup_server");
+                }
                 state = STATE_RUNNING;
                 androidMain.callAttr("start_server");
             } catch (PyException e) {

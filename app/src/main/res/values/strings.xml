@@ -1,5 +1,17 @@
 <resources>
     <string name="app_name" translatable="false">NPPS4</string>
+    <string name="database_import">Import Database</string>
+    <string name="database_reset">Reset Database</string>
+    <string name="database_import_confirm">Replace the current database with the selected file?</string>
+    <string name="database_reset_confirm">Delete the database and all player data?</string>
+    <string name="database_server_already_started">Import and reset are only available before the server has run in this app session.</string>
+    <string name="database_export_error">Could not export the database.</string>
+    <string name="database_missing">No database file to export.</string>
+    <string name="database_import_error">Could not import the database. Choose a SQLite database file.</string>
+    <string name="database_reset_error">Could not reset the database.</string>
+    <string name="database_exported">Database exported.</string>
+    <string name="database_imported">Database imported.</string>
+    <string name="database_reset_done">Database deleted.</string>
     <string name="server_data_open_description">Open server_data_override.yml in a text editor. A new file starts with an empty override.</string>
     <string name="server_data_save_description">Export server_data_override.yml. If no override exists, the exported file will contain an empty override.</string>
     <string name="server_data_load_description">Choose a YAML file to replace the current server data override.</string>
