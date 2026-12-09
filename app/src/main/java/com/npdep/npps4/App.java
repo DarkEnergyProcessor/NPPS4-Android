@@ -1,5 +1,6 @@
 package com.npdep.npps4;
 
+import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageManager;
 import android.os.Bundle;
@@ -17,6 +18,14 @@ import java.util.Objects;
 public class App extends PyApplication {
     static final String SERVER_DATA_OVERRIDE_NAME = "server_data_override.yml";
     static final String DATA_DIRECTORY_NAME = "NPPS4";
+    static final String SERVER_HOST = "host";
+    static final String SERVER_PORT = "port";
+    static final String DEFAULT_SERVER_HOST = "127.0.0.1";
+    static final int DEFAULT_SERVER_PORT = 51376;
+
+    SharedPreferences serverPreferences() {
+        return getSharedPreferences("server", MODE_PRIVATE);
+    }
 
     File serverDataOverride() {
         return new File(Objects.requireNonNull(getExternalFilesDir(DATA_DIRECTORY_NAME)),

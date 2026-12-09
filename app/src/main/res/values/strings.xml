@@ -26,4 +26,7 @@
     <string name="server_data_saved">Server data override saved.</string>
     <string name="server_data_loaded">Server data override loaded.</string>
     <string name="server_data_reset_done">Built-in server data restored.</string>
+    <string name="server_host_required">Enter a host.</string>
+    <string name="server_port_invalid">Enter a port from 1 to 65535.</string>
+    <string name="server_address_saved">Server address saved. It takes effect the next time the server starts.</string>
 </resources>

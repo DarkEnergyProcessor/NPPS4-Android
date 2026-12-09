@@ -185,10 +185,11 @@
             tools:layout_editor_absoluteX="8dp">
 
             <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/server_host"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Host"
-                android:text="127.0.0.1" />
+                android:inputType="textUri" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <com.google.android.material.textfield.TextInputLayout
@@ -199,11 +200,11 @@
             tools:layout_editor_absoluteX="8dp">
 
             <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/server_port"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:hint="Port"
-                android:inputType="number"
-                android:text="51376" />
+                android:inputType="number" />
         </com.google.android.material.textfield.TextInputLayout>
 
         <Button

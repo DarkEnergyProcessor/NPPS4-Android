@@ -8,6 +8,7 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.Service;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Build;
 import android.os.IBinder;
 import android.os.RemoteException;
@@ -83,6 +84,9 @@ public class NPPS4Service extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         final String CHANNEL_ID = NPPS4Service.class.getName();
+        SharedPreferences preferences = ((App) getApplication()).serverPreferences();
+        String host = preferences.getString(App.SERVER_HOST, App.DEFAULT_SERVER_HOST);
+        int port = preferences.getInt(App.SERVER_PORT, App.DEFAULT_SERVER_PORT);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             int importance = NotificationManager.IMPORTANCE_HIGH;
@@ -119,7 +123,7 @@ public class NPPS4Service extends Service {
                     androidMain.callAttr("setup_server");
                 }
                 state = STATE_RUNNING;
-                androidMain.callAttr("start_server");
+                androidMain.callAttr("start_server", host, port);
             } catch (PyException e) {
                 Log.e("NPPS4", "Python error", e);
                 lastError = e;

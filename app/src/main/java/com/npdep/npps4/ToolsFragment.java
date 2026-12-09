@@ -2,6 +2,7 @@ package com.npdep.npps4;
 
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -12,6 +13,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -73,6 +75,32 @@ public class ToolsFragment extends Fragment {
         view.findViewById(R.id.button7).setOnClickListener(button ->
                 loadDocument.launch(new String[]{"*/*"}));
         view.findViewById(R.id.button8).setOnClickListener(button -> confirmReset());
+        SharedPreferences preferences = ((App) requireActivity().getApplication()).serverPreferences();
+        EditText hostInput = view.findViewById(R.id.server_host);
+        EditText portInput = view.findViewById(R.id.server_port);
+        hostInput.setText(preferences.getString(App.SERVER_HOST, App.DEFAULT_SERVER_HOST));
+        portInput.setText(Integer.toString(preferences.getInt(App.SERVER_PORT, App.DEFAULT_SERVER_PORT)));
+        view.findViewById(R.id.button9).setOnClickListener(button -> {
+            String host = hostInput.getText().toString().trim();
+            if (host.isEmpty()) {
+                hostInput.setError(getString(R.string.server_host_required));
+                return;
+            }
+
+            int port;
+            try {
+                port = Integer.parseInt(portInput.getText().toString().trim());
+            } catch (NumberFormatException e) {
+                port = -1;
+            }
+            if (port < 1 || port > 65535) {
+                portInput.setError(getString(R.string.server_port_invalid));
+                return;
+            }
+
+            preferences.edit().putString(App.SERVER_HOST, host).putInt(App.SERVER_PORT, port).apply();
+            Toast.makeText(requireContext(), R.string.server_address_saved, Toast.LENGTH_SHORT).show();
+        });
     }
 
     private void chooseDatabaseExportDestination() {
