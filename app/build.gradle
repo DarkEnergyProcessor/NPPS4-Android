@@ -7,6 +7,7 @@ import groovy.xml.XmlUtil
 
 abstract class GenerateEnvTask extends DefaultTask {
     @InputFile
+    @Optional
     abstract RegularFileProperty getEnvFile()
 
     @OutputFile
@@ -15,9 +16,9 @@ abstract class GenerateEnvTask extends DefaultTask {
     @TaskAction
     void taskAction() {
         Properties props = new Properties()
-        File inputFile = getEnvFile().get().getAsFile()
+        File inputFile = getEnvFile().getAsFile().getOrNull()
 
-        if (inputFile.exists()) {
+        if (inputFile != null) {
             inputFile.withInputStream { props.load(it) }
         }
 
@@ -93,7 +94,8 @@ chaquopy {
 
 androidComponents {
     def metadataManifestTask = tasks.register("generateMetadataManifest", GenerateEnvTask) {
-        envFile = rootProject.file("envvars.txt")
+        def candidate = rootProject.layout.projectDirectory.file("envvars.txt")
+        envFile.set(providers.provider { candidate.asFile.exists() ? candidate : null })
         outputFile = layout.buildDirectory.file("generated/metadata_manifest/AndroidManifest.xml")
     }
 
